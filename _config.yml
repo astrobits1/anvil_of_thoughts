@@ -1,0 +1,86 @@
+# Site configuration
+# 1. Files excluded from Jekyll builds
+# 2. Installed Gems
+# 3. Gem settings
+# 4. Jekyll settings
+# 5. Collections
+# 6. Jekyll collections settings
+# 7. Site settings
+
+# 1. Files excluded from Jekyll builds
+exclude:
+- README.md
+- CODE_OF_CONDUCT.md
+- CONTRIBUTING.md
+- screenshot.png
+- LICENSE
+- CNAME
+- Gemfile
+- Gemfile.lock
+- garth-jekyll-theme.gemspec
+
+theme: garth-jekyll-theme
+
+# 2. Installed Gems
+plugins:
+- jekyll-paginate
+
+# 3. Gem settings
+paginate: 5 # jekyll-paginate > items per page
+paginate_path: page:num # jekyll-paginate > blog page
+
+# 4. Jekyll settings
+sass:
+  style: compressed # Style compression
+permalink: pretty  # Permalink style (/YYYY/MM/DD/page-name/)
+excerpt_separator: <!-- more --> # Marks end of excerpt in posts
+timezone: India # Timezone for blog posts and alike
+
+# 5. Collections
+collections:
+  posts:
+    title: Welcome # Needed for Siteleaf
+    nav_title: Blog
+    output: true
+    description: "I'm a low-level systems hobbyist.\nI also enjoy Physics, Mathematics and like to explore Philosophy and Music.\nOccasionally, I write about things here." # The post list page content
+
+# 6. Jekyll collections settings
+defaults:
+  -
+    scope:
+      path: ""
+      type: pages
+    values:
+      layout: page # Default layout
+  -
+    scope:
+      path: ""
+      type: posts
+    values:
+      layout: post # Default layout
+
+# 7. Site settings
+encoding: utf-8 # Make sure the encoding is right
+title: "Anvil of Thoughts" # Site name or title
+logo: "/assets/logo.svg" # Site logo
+# favicon: "/favicon.ico" # Uncomment to add custom favicon, or leave as is to use site logo
+description: "Welcome to my blog" # Site description and default description
+url: "" # Site url
+baseurl: ""
+lang: en-GB
+
+# Theme colors (edit these values to change the site palette)
+theme_colors:
+  background: "#f4e7d3" # warm coffee cream
+  ribbon: "#84634a" # lighter coffee brown
+  ribbon_text: "#fff8ef"
+  ribbon_hover: "#4a2f24" # caramel
+  ribbon_selected: "#68452f" # lighter than the hover shade
+  text: "#35251d"
+  accent: "#8a4b2a"
+  rule: "#c5a98a"
+  code_background: "#ead8c2"
+  code_text: "#493326"
+
+author: "Tushar Tibude"
+main_title: "Anvil of Thoughts"

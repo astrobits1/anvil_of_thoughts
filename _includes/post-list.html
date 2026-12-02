@@ -1,0 +1,36 @@
+{% assign available_tags = site.posts | map: "tags" | join: "|" | split: "|" %}
+{% assign post_categories = site.posts | map: "categories" | join: "|" | split: "|" %}
+{% assign available_tags = available_tags | concat: post_categories | uniq | sort %}
+
+<div class="post-filter">
+  <label for="post-tag-filter">Filter By</label>
+  <select id="post-tag-filter" data-post-filter>
+    <option value="">All tags</option>
+    {% for tag in available_tags %}
+      {% unless tag == "" %}
+        <option value="{{ tag | downcase | escape }}">{{ tag }}</option>
+      {% endunless %}
+    {% endfor %}
+  </select>
+</div>
+
+<ul class="list  list--posts" data-post-list>
+  {% for page in site.posts %}
+    {% assign post_tags = page.tags | concat: page.categories | uniq %}
+    <li class="item  item--post" data-post-tags="{% for tag in post_tags %}{{ tag | downcase | escape }}{% unless forloop.last %}|{% endunless %}{% endfor %}">
+      <article class="article  article--post  typeset">
+        <h2><a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a></h2>
+        {% include post-meta.html %}
+        {{ page.excerpt | markdownify | truncatewords: 60 }}
+      </article>
+    </li>
+  {% endfor %}
+</ul>
+
+<p class="post-filter__empty" data-filter-empty hidden>No posts found for this tag.</p>
+
+<nav class="nav nav--paginator" aria-label="Post pages" data-post-pagination data-home-url="{{ '/' | relative_url }}">
+  <a href="{{ '/' | relative_url }}" class="pagination pagination--previous" data-page-previous>&larr; Previous</a>
+  <span class="pagination pagination--counter" data-page-counter></span>
+  <a href="{{ '/' | relative_url }}" class="pagination pagination--next" data-page-next>Next &rarr;</a>
+</nav>

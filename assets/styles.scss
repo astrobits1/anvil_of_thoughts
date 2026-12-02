@@ -1,0 +1,219 @@
+---
+title: false
+---
+
+@import "garth";
+
+/* Palette values live in _config.yml so they are easy to adjust. */
+:root {
+  --page-background: {{ site.theme_colors.background }};
+  --ribbon-background: {{ site.theme_colors.ribbon }};
+  --ribbon-text: {{ site.theme_colors.ribbon_text }};
+  --ribbon-hover: {{ site.theme_colors.ribbon_hover }};
+  --ribbon-selected: {{ site.theme_colors.ribbon_selected }};
+  --page-text: {{ site.theme_colors.text }};
+  --page-accent: {{ site.theme_colors.accent }};
+  --rule-color: {{ site.theme_colors.rule }};
+  --code-background: {{ site.theme_colors.code_background }};
+  --code-text: {{ site.theme_colors.code_text }};
+}
+
+body {
+  background-color: var(--page-background);
+  color: var(--page-text);
+}
+
+.header {
+  background-color: var(--ribbon-background);
+}
+
+.footer {
+  border-top-color: var(--rule-color);
+}
+
+.header h1 {
+  color: var(--ribbon-text);
+  font-family: "Neuton", serif;
+}
+
+.header .nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.35rem;
+  color: var(--ribbon-text);
+  font-family: "Neuton", serif;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.header .nav a:hover,
+.header .nav a:focus-visible {
+  background-color: var(--ribbon-hover);
+  color: var(--ribbon-text);
+  transform: translateY(-2px);
+}
+
+.header .nav .item--current a {
+  background-color: var(--ribbon-selected);
+  color: var(--ribbon-text);
+}
+
+.header .nav .item--current a:hover,
+.header .nav .item--current a:focus-visible {
+  background-color: var(--ribbon-hover);
+  transform: translateY(-2px);
+}
+
+.nav--paginator .pagination {
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.35rem;
+  background-color: var(--code-background);
+  color: var(--page-text);
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.nav--paginator {
+  margin-top: 2rem;
+}
+
+.nav--paginator a.pagination:hover,
+.nav--paginator a.pagination:focus-visible {
+  background-color: var(--ribbon-hover);
+  color: var(--ribbon-text);
+  transform: translateY(-2px);
+}
+
+.nav--paginator span.pagination--counter {
+  background-color: transparent;
+  color: var(--page-text);
+  cursor: default;
+}
+
+.nav--paginator .pagination.is-disabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+.post-filter {
+  margin: 0.5rem 0;
+}
+
+.post-filter label {
+  margin-right: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.post-filter select {
+  max-width: 100%;
+  padding: 0.3rem 1.6rem 0.3rem 0.5rem;
+  border: 1px solid var(--rule-color);
+  border-radius: 0.35rem;
+  background-color: var(--code-background);
+  color: var(--page-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.post-filter select option {
+  font-size: 0.9rem;
+}
+
+.post-filter select:hover,
+.post-filter select:focus-visible {
+  border-color: var(--ribbon-background);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ribbon-background) 25%, transparent);
+}
+
+[data-post-list] [hidden] {
+  display: none;
+}
+
+.list--posts {
+  margin-top: 0;
+}
+
+.list--posts .article--post h2 a {
+  color: var(--page-accent);
+}
+
+.list--posts .article--post h2 {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.list--posts .article--post h2 a:hover,
+.list--posts .article--post h2 a:focus-visible {
+  text-decoration: underline;
+}
+
+.typeset small.post-meta {
+  color: var(--page-text);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.typeset p {
+  margin-block: 0;
+}
+
+.typeset p,
+.typeset li,
+.typeset blockquote,
+.collection-description {
+  font-family: "Lora", serif;
+}
+
+.typeset h1.collection-title {
+  font-size: 1.35rem !important;
+}
+
+.collection-intro {
+  width: fit-content;
+  max-width: 42rem;
+  margin: 1.5rem 0 0.5rem;
+  padding: 0.15rem 1rem 0.75rem;
+  border: 2px solid var(--rule-color);
+  border-radius: 0;
+  background-color: color-mix(in srgb, var(--code-background) 45%, var(--page-background));
+  box-sizing: border-box;
+}
+
+.collection-description {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.copyright {
+  color: var(--page-text);
+  font-size: 1.05rem;
+}
+
+.copyright small {
+  color: var(--page-text);
+  font-size: inherit;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule-color);
+}
+
+.typeset code,
+.typeset pre {
+  background-color: var(--code-background);
+  color: var(--code-text);
+  border-radius: 0.25rem;
+}
+
+.typeset pre {
+  border: 1px solid var(--rule-color);
+}
+
