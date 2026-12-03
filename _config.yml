@@ -18,6 +18,7 @@ exclude:
 - Gemfile
 - Gemfile.lock
 - garth-jekyll-theme.gemspec
+- vendor/
 
 #theme: garth-jekyll-theme
 remote_theme: daviddarnes/garth
