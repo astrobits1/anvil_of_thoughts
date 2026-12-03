@@ -37,6 +37,7 @@ paginate_path: page:num # jekyll-paginate > blog page
 sass:
   style: compressed # Style compression
 permalink: pretty  # Permalink style (/YYYY/MM/DD/page-name/)
+future: true # Include future-dated posts in production builds
 excerpt_separator: <!-- more --> # Marks end of excerpt in posts
 timezone: India # Timezone for blog posts and alike
 
