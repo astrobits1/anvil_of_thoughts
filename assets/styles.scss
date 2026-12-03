@@ -66,6 +66,26 @@ body {
   transform: translateY(-2px);
 }
 
+@media (max-width: 600px) {
+  .header .container {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  .header nav {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+
+  .header .nav .list--nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+  }
+}
+
 .nav--paginator .pagination {
   display: inline-block;
   padding: 0.45rem 0.75rem;
