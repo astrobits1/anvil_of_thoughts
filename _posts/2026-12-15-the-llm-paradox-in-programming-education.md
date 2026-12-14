@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "The LLM Paradox in programming education"
+title:  "The LLM paradox in programming education"
 date:   2026-12-15 01:28:12 +0530
 categories: ai thoughts
 ---
